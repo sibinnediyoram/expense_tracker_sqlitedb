@@ -1,0 +1,13 @@
+apiVersion: v2
+name: expense-tracker
+description: Monthly Expense Tracker REST API backed by SQLite
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - expense-tracker
+  - fastapi
+  - sqlite
+maintainers:
+  - name: Sibin John
+    email: sibinnediyoram@gmail.com

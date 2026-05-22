@@ -1,0 +1,149 @@
+# ── Replica count ────────────────────────────────────────────────────────────
+replicaCount: 1
+
+# ── Image ────────────────────────────────────────────────────────────────────
+image:
+  repository: sibindocker/expense_tracker
+  tag: ""          # defaults to Chart.appVersion when empty
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+# - name: regcred
+
+# ── Name overrides ───────────────────────────────────────────────────────────
+nameOverride: ""
+fullnameOverride: ""
+
+# ── Service account ──────────────────────────────────────────────────────────
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""          # auto-generated when empty
+
+# ── Pod metadata ─────────────────────────────────────────────────────────────
+podAnnotations: {}
+podLabels: {}
+
+# ── Security contexts ────────────────────────────────────────────────────────
+podSecurityContext: {}
+  # fsGroup: 2000
+  # runAsNonRoot: true
+  # seccompProfile:
+  #   type: RuntimeDefault
+
+securityContext: {}
+  # runAsNonRoot: true
+  # runAsUser: 1000
+  # allowPrivilegeEscalation: false
+  # readOnlyRootFilesystem: true
+  # capabilities:
+  #   drop: [ALL]
+
+# ── Service ──────────────────────────────────────────────────────────────────
+service:
+  type: ClusterIP   # ClusterIP | NodePort | LoadBalancer
+  port: 80
+  targetPort: 8000
+  # nodePort: 30080  # only used when type=NodePort
+
+# ── Ingress ──────────────────────────────────────────────────────────────────
+ingress:
+  enabled: false
+  className: ""     # e.g. nginx
+  annotations: {}
+  # kubernetes.io/ingress.class: nginx
+  # cert-manager.io/cluster-issuer: letsencrypt-prod
+  hosts:
+    - host: expense-tracker.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  # - secretName: expense-tracker-tls
+  #   hosts:
+  #     - expense-tracker.example.com
+
+# ── Resources ────────────────────────────────────────────────────────────────
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+# ── Probes ───────────────────────────────────────────────────────────────────
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+# ── Horizontal Pod Autoscaler ────────────────────────────────────────────────
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# ── Environment variables ────────────────────────────────────────────────────
+env: []
+# - name: LOG_LEVEL
+#   value: "INFO"
+# - name: SECRET_KEY
+#   valueFrom:
+#     secretKeyRef:
+#       name: my-secret
+#       key: secret-key
+
+# ── ConfigMap-sourced env vars ────────────────────────────────────────────────
+envFrom: []
+# - configMapRef:
+#     name: my-config
+# - secretRef:
+#     name: my-secret
+
+# ── Extra volumes / mounts ────────────────────────────────────────────────────
+# SQLite data is ephemeral by default (lost on pod restart).
+# Enable persistence below only if you mount an external volume.
+persistence:
+  enabled: false
+  storageClass: ""       # leave empty to use cluster default
+  accessMode: ReadWriteOnce
+  size: 1Gi
+  mountPath: /app/data
+  existingClaim: ""      # use a pre-existing PVC
+
+extraVolumes: []
+extraVolumeMounts: []
+
+# ── Scheduling ───────────────────────────────────────────────────────────────
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# ── Pod disruption budget ────────────────────────────────────────────────────
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+  # maxUnavailable: 1
+
+# ── Update strategy ──────────────────────────────────────────────────────────
+updateStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
