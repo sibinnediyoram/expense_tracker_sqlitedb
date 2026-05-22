@@ -1,6 +1,6 @@
 import logging
 import os
-from constants import LOG_DIR
+from app.constants import LOG_DIR
 
 LOG_FILE = os.path.join(LOG_DIR, "expense_tracker.log")
 

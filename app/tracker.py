@@ -1,13 +1,13 @@
 from datetime import datetime, date
 
-from constants import CATEGORIES, MONTHS
-from expense import Expense
-from database import (
+from app.constants import CATEGORIES, MONTHS
+from app.expense import Expense
+from app.database import (
     insert_expense,
     fetch_all_expenses,
     fetch_monthly_total
 )
-from logger_config import logger
+from app.logger_config import logger
 
 # Get user input for a new expense and validate it
 def get_expense_input():

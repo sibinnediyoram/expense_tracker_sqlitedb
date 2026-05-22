@@ -1,6 +1,6 @@
-from expense import Expense
+from app.expense import Expense
 import sqlite3
-from constants import DB_FILE
+from app.constants import DB_FILE
 def get_connection():
     conn = sqlite3.connect(DB_FILE)
     return conn

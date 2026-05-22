@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, field_validator
 from typing import Optional
 
-from database import (
+from app.database import (
     init_db,
     insert_expense,
     fetch_all_expenses,
@@ -11,10 +11,10 @@ from database import (
     update_expense,
     delete_expense,
 )
-from expense import Expense
-from health import check_db_health
-from metrics import get_metrics
-from constants import CATEGORIES
+from app.expense import Expense
+from app.health import check_db_health
+from app.metrics import get_metrics
+from app.constants import CATEGORIES
 
 
 @asynccontextmanager

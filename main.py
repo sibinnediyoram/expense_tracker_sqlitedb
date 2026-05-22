@@ -1,15 +1,15 @@
 """This is a simple monthly expense tracker that allows users to input their expenses and saves them to a CSV file written in Python by Sibin John.
 The program provides options to add new expenses, view all recorded expenses, and calculate total expenses for a selected month. 
 It also includes error handling for invalid inputs and file operations."""
-from health import check_db_health
-from tracker import (
+from app.health import check_db_health
+from app.tracker import (
     save_expense,
     display_expenses,
     monthly_total,
     get_expense_input
 )
-from database import init_db
-from metrics import get_metrics
+from app.database import init_db
+from app.metrics import get_metrics
 
 # Main function to run the expense tracker
 def main():
