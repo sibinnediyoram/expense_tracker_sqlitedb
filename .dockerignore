@@ -1,0 +1,20 @@
+# Dev tooling
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# CLI entry point — not used by the API server
+main.py
+
+# Infrastructure / CI — not needed in the image
+helm/
+.github/
+
+# Docs and config
+README.md
+.gitignore
+
+# Runtime artifacts
+*.db
+logs/
